@@ -1,0 +1,15 @@
+{
+  "Records": [
+    {
+      "s3": {
+        "bucket": {
+          "name": "my-rag-docs-dev"
+        },
+        "object": {
+          "key": "docs/platform/runbook.md"
+        }
+      }
+    }
+  ]
+}
+

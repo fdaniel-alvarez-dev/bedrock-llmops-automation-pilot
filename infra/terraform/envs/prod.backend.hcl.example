@@ -1,0 +1,7 @@
+bucket         = "<TFSTATE_BUCKET_NAME>"
+key            = "rag/prod/terraform.tfstate"
+region         = "us-east-1"
+dynamodb_table = "<TFSTATE_LOCK_TABLE_NAME>"
+encrypt        = true
+# kms_key_id    = "<TFSTATE_KMS_KEY_ARN>"
+

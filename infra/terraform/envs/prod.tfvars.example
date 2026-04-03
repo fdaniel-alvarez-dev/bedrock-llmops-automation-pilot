@@ -1,0 +1,20 @@
+project_name = "bedrock-rag"
+environment  = "prod"
+aws_region   = "us-east-1"
+tags = {
+  owner = "platform"
+}
+
+tag_owner        = "platform"
+tag_system       = "bedrock-rag"
+tag_cost_center  = "cc-0000"
+tag_business_unit = "platform"
+
+source_documents_bucket = "bedrock-rag-prod-docs"
+embedding_model_id      = "amazon.titan-embed-text-v2:0"
+generation_model_id     = "anthropic.claude-3-5-sonnet"
+vector_index_name       = "rag-prod-index"
+
+lambda_memory_mb       = 2048
+lambda_timeout_seconds = 30
+log_retention_days     = 90

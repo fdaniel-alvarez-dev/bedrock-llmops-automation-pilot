@@ -1,0 +1,19 @@
+name: terraform
+
+on:
+  pull_request:
+    paths:
+      - "infra/terraform/**"
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: Validate
+        run: |
+          cd infra/terraform
+          terraform init -backend=false
+          terraform fmt -check -recursive
+          terraform validate

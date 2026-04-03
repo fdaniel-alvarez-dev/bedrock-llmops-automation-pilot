@@ -1,0 +1,9 @@
+{
+  "question": "How do we restart service X safely?",
+  "namespace": "platform-docs",
+  "top_k": 4,
+  "filters": {
+    "document_type": "runbook"
+  }
+}
+

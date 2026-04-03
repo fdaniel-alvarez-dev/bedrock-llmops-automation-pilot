@@ -1,0 +1,49 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: hashicorp/setup-terraform@v3
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: ruff check .
+      - name: Format
+        run: ruff format --check .
+      - name: Types
+        run: mypy src
+      - name: Compile
+        run: python -m compileall -q src
+      - name: Dependency sanity
+        run: python -m pip check
+      - name: Tests
+        run: pytest -m "unit or integration or e2e"
+      - name: Smoke (local-mode)
+        env:
+          LOCAL_MODE: "1"
+          LOCAL_VECTOR_STORE_PATH: ".local/vectorstore.json"
+          PYTHONPATH: "src"
+        run: make smoke
+      - name: Secret scan (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+      - name: Terraform fmt/validate (placeholder)
+        run: |
+          terraform fmt -check -recursive infra/terraform
+          cd infra/terraform/bootstrap
+          terraform init -backend=false
+          terraform validate
+          cd infra/terraform
+          terraform init -backend=false
+          terraform validate
+      - name: FinOps note (manual gates)
+        run: |
+          echo "FinOps: Review changes to model IDs, throttling, retention, and MAX_* bounds before promotion."

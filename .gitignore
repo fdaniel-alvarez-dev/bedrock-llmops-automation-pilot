@@ -1,0 +1,101 @@
+# ---- Prompts (local only; do not publish) ----
+prompt*/
+prompt*
+
+# ---- Secrets / local config ----
+.env
+.env.*
+!.env.example
+.python-version
+.tool-versions
+.envrc
+.direnv/
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.crt
+*.csr
+*secrets*
+*secret*
+
+# AWS local credentials/config (never commit)
+.aws/
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+ENV/
+env/
+dist/
+build/
+*.egg-info/
+__pypackages__/
+.cache/
+
+# ---- Local app artifacts ----
+*.tmp
+*.swp
+*.swo
+*.log
+.DS_Store
+Thumbs.db
+*.sqlite
+*.sqlite3
+*.db
+.local/
+
+# ---- Load testing ----
+loadtest/results/
+*.har
+
+# Local vector store snapshots (CLI local-mode)
+*.vectorstore.json
+vectorstore.json
+store.json
+
+# ---- Terraform / IaC ----
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.auto.tfvars
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# ---- Node / JS (if introduced later) ----
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- AWS build artifacts (if introduced later) ----
+.aws-sam/
+.serverless/
+cdk.out/
+*.zip
+
+# ---- IDEs ----
+.idea/
+.vscode/
